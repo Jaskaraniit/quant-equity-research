@@ -1,0 +1,122 @@
+{
+ "LO": {
+  "historical_95": {
+   "mean_var": 0.01787748871967059,
+   "exceedances": 86,
+   "n": 1454,
+   "expected": 72.70000000000006,
+   "kupiec_p": 0.11937588264684743,
+   "christoffersen_p": 0.09224316245302581,
+   "realised_ES_on_exceedance_days": 0.024228948030946613
+  },
+  "student_t_95": {
+   "mean_var": 0.01646276384167874,
+   "exceedances": 110,
+   "n": 1454,
+   "expected": 72.70000000000006,
+   "kupiec_p": 2.832566550978202e-05,
+   "christoffersen_p": 0.10106405108483622,
+   "realised_ES_on_exceedance_days": 0.022827618225232094
+  },
+  "ewma_fhs_95": {
+   "mean_var": 0.018628617645704504,
+   "exceedances": 77,
+   "n": 1454,
+   "expected": 72.70000000000006,
+   "kupiec_p": 0.6081609788615305,
+   "christoffersen_p": 0.023969795849718572,
+   "realised_ES_on_exceedance_days": 0.024093077525177437
+  },
+  "historical_99": {
+   "mean_var": 0.027897541115353447,
+   "exceedances": 25,
+   "n": 1454,
+   "expected": 14.540000000000013,
+   "kupiec_p": 0.012385644808906738,
+   "christoffersen_p": 0.007813015365959094,
+   "realised_ES_on_exceedance_days": 0.03252337056125799
+  },
+  "student_t_99": {
+   "mean_var": 0.026999755089590505,
+   "exceedances": 26,
+   "n": 1454,
+   "expected": 14.540000000000013,
+   "kupiec_p": 0.0065459289901223265,
+   "christoffersen_p": 0.00997886888265343,
+   "realised_ES_on_exceedance_days": 0.03208471009192671
+  },
+  "ewma_fhs_99": {
+   "mean_var": 0.028884210584189444,
+   "exceedances": 20,
+   "n": 1454,
+   "expected": 14.540000000000013,
+   "kupiec_p": 0.17333180837729667,
+   "christoffersen_p": 0.45495106264518037,
+   "realised_ES_on_exceedance_days": 0.03343779555012712
+  },
+  "sample_VaR_95": 0.01822605896552344,
+  "sample_ES_95": 0.024889827275431264,
+  "sample_VaR_99": 0.028323714998882785,
+  "sample_ES_99": 0.03812517717441347
+ },
+ "HEDGED": {
+  "historical_95": {
+   "mean_var": 0.010681450599766919,
+   "exceedances": 86,
+   "n": 1454,
+   "expected": 72.70000000000006,
+   "kupiec_p": 0.11937588264684743,
+   "christoffersen_p": 0.9660312971383618,
+   "realised_ES_on_exceedance_days": 0.015124654306351723
+  },
+  "student_t_95": {
+   "mean_var": 0.010987183330431808,
+   "exceedances": 77,
+   "n": 1454,
+   "expected": 72.70000000000006,
+   "kupiec_p": 0.6081609788615305,
+   "christoffersen_p": 0.9663253915656772,
+   "realised_ES_on_exceedance_days": 0.015743719209112165
+  },
+  "ewma_fhs_95": {
+   "mean_var": 0.011172871765675807,
+   "exceedances": 81,
+   "n": 1454,
+   "expected": 72.70000000000006,
+   "kupiec_p": 0.3263236336753142,
+   "christoffersen_p": 0.17103736696724964,
+   "realised_ES_on_exceedance_days": 0.014744537639376385
+  },
+  "historical_99": {
+   "mean_var": 0.018306979145562337,
+   "exceedances": 26,
+   "n": 1454,
+   "expected": 14.540000000000013,
+   "kupiec_p": 0.0065459289901223265,
+   "christoffersen_p": 0.48678092837749376,
+   "realised_ES_on_exceedance_days": 0.021016198258180605
+  },
+  "student_t_99": {
+   "mean_var": 0.01841217816479317,
+   "exceedances": 22,
+   "n": 1454,
+   "expected": 14.540000000000013,
+   "kupiec_p": 0.06757995359340903,
+   "christoffersen_p": 0.34101651695457047,
+   "realised_ES_on_exceedance_days": 0.02173189333059975
+  },
+  "ewma_fhs_99": {
+   "mean_var": 0.019517360442997404,
+   "exceedances": 22,
+   "n": 1454,
+   "expected": 14.540000000000013,
+   "kupiec_p": 0.06757995359340903,
+   "christoffersen_p": 0.34101651695457047,
+   "realised_ES_on_exceedance_days": 0.021222512266819926
+  },
+  "sample_VaR_95": 0.010464136631990877,
+  "sample_ES_95": 0.015524209426217144,
+  "sample_VaR_99": 0.01857747169033424,
+  "sample_ES_99": 0.02327864780837176
+ }
+}

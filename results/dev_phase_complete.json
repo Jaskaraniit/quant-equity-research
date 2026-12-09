@@ -1,0 +1,87 @@
+{
+ "frozen_utc": "2026-12-09T05:01:58.980532+00:00",
+ "selected_strategy": "S01_MOM_12_1",
+ "best_dev_optimiser": "MS_SHRUNK",
+ "code_and_results_commit": "70ebcf47cc2dc90c2594f6fee604ed3150fc7cd1",
+ "prereg_hashes": "# SHA-256 of the frozen pre-registration files\n05f2cf13f0a1f6eef0a461ccd4eb6caff841569291c1037517dc38763e12f00d  config/prereg.yaml\n7308e3957dc17f59a62fd106bfd87d372e794106e647aef1b4225e5841364243  report/RESEARCH_DESIGN_PREREGISTRATION.md\n",
+ "dev_gates": {
+  "G1": {
+   "passed": true,
+   "evidence": "NW t=4.53, raw p=0.0000, Holm-adj p=0.0004 (K=18)"
+  },
+  "G2": {
+   "passed": true,
+   "evidence": "White Reality Check p=0.0001 (family-level; best-in-sample candidate index 0)"
+  },
+  "G3": {
+   "passed": true,
+   "evidence": "DSR prob=0.996 (K_eff=12.1); with K=18: 0.994"
+  },
+  "G4": {
+   "passed": true,
+   "evidence": "net Sharpe@30bps=1.45; ann. mean 2012-13=0.165, 2014-18=0.162"
+  },
+  "G5": {
+   "passed": true,
+   "evidence": "net ann. mean@30bps=0.163 (>=0.02), Sharpe=1.45 (>=0.4)"
+  },
+  "G6": {
+   "passed": true,
+   "evidence": "lambda=0.5: Sharpe@30bps=1.07, ann. mean=0.120; lambda=1: 0.69. NOTE: stress removes stock-level drift dispersion, NOT the universe level tilt"
+  },
+  "G7": {
+   "passed": false,
+   "evidence": "approximator net hedged Sharpe=1.56 vs 95th pct of max-of-18 random null=1.64 (single random strategy median 0.71)"
+  },
+  "G8": {
+   "passed": null,
+   "evidence": "holdout not yet evaluated (one-shot, after freeze)"
+  }
+ },
+ "deviations_logged": 8,
+ "result_hashes": {
+  "results/dev/_superseded_pre_tiefix/null_and_universe.json": "87563baeec30d3711f118e8faf5ac09e664fdde07b90a79dfc53ad8be94d1785",
+  "results/dev/_superseded_pre_tiefix/timeshift_placebo.csv": "ec4b463524ca39eb9ca8d0ef903bd9989ed492854bbf3aae08383981bf49fdfa",
+  "results/dev/candidate_table.csv": "5ed434fb08e49487151c767b8b04ba3927d923135f2fa244ef108d94c6a32935",
+  "results/dev/corr_regime.csv": "3ee76bec9517b0545bb2ceed56157229ef701fed4f10a35cb840eb41f150f2e4",
+  "results/dev/cost_sensitivity_hedged.csv": "91a3a1aa88979f9e320aa79c9843dddd0857c1479b9bbb94f905d3d5e66ca1ab",
+  "results/dev/family_inference.json": "7ce2caceeee53c79cfcac933bb6d7211827855579641f4326a89c24f635bbd64",
+  "results/dev/gates_dev.json": "33e696d58783abe80b6f64b314fb92214bbfa5cba804f8c7b71d58644e501310",
+  "results/dev/null_and_universe.json": "ee8681d0fb57fd3561c009eb6776a39a2af812f71a1e6401d704d73ce6ec58ab",
+  "results/dev/optimisation_family.csv": "a79b6c4ff9fb3d7f0dc1915b19ddee8f2e38e1214bb8f4b53635a35b6e44c0d3",
+  "results/dev/optimiser_status.csv": "cff2680d609720734d82891c6c88d63e6e6bf6249cb5a81215d4cf93fad564f7",
+  "results/dev/period_returns_EWuniverse_hedged_net10.csv": "959fae10a7b6f2713088fe8b04800ba19c92341673b6c5952f1243843da0bffc",
+  "results/dev/period_returns_LO_net10.csv": "4ca22e3d3d230a294d52c60d57c98ca7335b806a7744e581315406cbf4a92f60",
+  "results/dev/period_returns_LS_gross.csv": "b15ce560955a0e5d59ac3eaee91cbdc963aadf8c72a1c46f20c0076fad42c54d",
+  "results/dev/period_returns_hedged_gross.csv": "62eae2e4cb820d4444295afe4f27db716d5536147f5210b826770f3746a98d12",
+  "results/dev/period_returns_hedged_net10.csv": "a44054d09b8970acfa600986d82449547364a0c85381dd1d575828013f0e81f7",
+  "results/dev/period_returns_hedged_net30.csv": "5930d5e1615d85960df4af5865c9a10b8dfdbe20e160fc36e269b821eb58408d",
+  "results/dev/period_returns_optimisers_LO_net10.csv": "400a944989671b2e91cf896ce7a587ad44d8f1f5f331bc6c6ab40905bd4562e0",
+  "results/dev/robustness_grid.csv": "0fd320e167b6bf63d6f8cb45723923fae2b5538f4b642bd1fce97f6b22e1f0d9",
+  "results/dev/scorecard.csv": "80d2f68489eb56de5cc11eed6d8180bbeff687fd52a935e04b3449e84e9bdfee",
+  "results/dev/selected_attribution.json": "25f8909fac416b2abe6852e2ead642b2201da4591722bc323d1f36eb7be8b2be",
+  "results/dev/selected_concentration.json": "cc8c47e3094d8e0496c5b19478aad7a4eace9e9cf1291ac4464ca238ae4756eb",
+  "results/dev/selected_risk_contributions.csv": "edf45af9ee6e2d3b2bff7df95233dccde85c4862e729766f6515da7bae746954",
+  "results/dev/selected_risk_summary.json": "c6a56b2a2939650a98a021e89c6f192338072b10550d7e1d1ef6695bb658a09d",
+  "results/dev/selected_rolling_risk.csv": "b361a174c79c6c21bbefbc8ca9a12dcbe706a1aa7c90a2da91a99bfcd86467ce",
+  "results/dev/selected_stock_contributions.csv": "0b7e5ec66a0667208c9ac1272c575abe270193ee0c2dd4b37304f317d487fb4f",
+  "results/dev/selected_variants.json": "eea86df510f4d3e1c4df564e4058579a48f88b042e49530ea737b7e3f5d40547",
+  "results/dev/survivorship_stress.csv": "26ad0d18690ba9acb9160e880a9b0b59716a3edd81c1b4ef031bbdd173bdf719",
+  "results/dev/timeshift_placebo.csv": "7d71f692f2df475ead29f226d53fdfd497ebef83ccdde2137c98c14d0f2fb7ee",
+  "results/dev/weights_EW.csv": "4036eb9e14c49f472b1fa92de1d36e2fabcc8135fb30a88c02492c3bd520df32",
+  "results/dev/weights_MS_RAW.csv": "d9d07d21a3ecce819d17084cbb543b71f2d1b53da91a2ced8cd0c213d892bf7f",
+  "results/dev/weights_MS_SHRUNK.csv": "6344ec53e4aef1065bdc9e48967e1072d3440b162d598b9e439d3a33f3f94323",
+  "results/dev/weights_MV.csv": "a833306a2de1100e437523e0fac4f3ab199ea61c3d124448092a61f95859767e",
+  "results/dev/weights_MV_TC.csv": "bb6db414990ed482a1fe62a88b7b5ae45ced94716a0bf808c144ac88cda2e66a",
+  "results/dev/weights_RP.csv": "f05b6eaf394428e177de160964c24eb2d553df1e73c171ea147290cb48301a7b",
+  "results/dev/window_grids_descriptive.csv": "4705f4b245fdc8ac78e87fba4dc7247615208e708310ce18550dcac122c75c82",
+  "results/data_audit/audit_summary.json": "dfd52b34d6dafd8e6533b1918031d83327a94e408084a57b45d0027959f27d23",
+  "results/data_audit/extreme_stock_returns_gt20pct.csv": "134f806ffc5487aa08400ee7b489314a131d7017404b48fdc087dff4546e7cd4",
+  "results/data_audit/factor_calendar_gaps_gt5d.csv": "a73706656e8e00467aa89e0e8d4d3530b0938942b3e12529c7957f4fb6601c22",
+  "results/data_audit/mf_consistency_flags.csv": "facd0d456c5c2f878a5f189212944aafb09c47834a5d936f0a2c8f7d8bb0efec",
+  "results/data_audit/ocr_reconciliation_log.csv": "cbc09117d6a523b50c3ebab92bb808517856e83cd3f9a11195dfb106b2200777",
+  "results/data_audit/rf_continuity_flags.csv": "0ac661feaac1a84316dfd57c6896226116832085d2530e46aaa7a485aa43aa6f"
+ },
+ "statement": "All development decisions are frozen. Holdout (2019-2022) not accessed before this file was written.",
+ "refreeze_note": "Re-frozen after deviation 8 (code defect in holdout path found by review; no holdout data accessed). Result hashes unchanged. Original tag: dev-frozen-v0."
+}

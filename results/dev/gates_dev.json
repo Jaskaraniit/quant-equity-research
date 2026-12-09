@@ -1,0 +1,34 @@
+{
+ "G1": {
+  "passed": true,
+  "evidence": "NW t=4.53, raw p=0.0000, Holm-adj p=0.0004 (K=18)"
+ },
+ "G2": {
+  "passed": true,
+  "evidence": "White Reality Check p=0.0001 (family-level; best-in-sample candidate index 0)"
+ },
+ "G3": {
+  "passed": true,
+  "evidence": "DSR prob=0.996 (K_eff=12.1); with K=18: 0.994"
+ },
+ "G4": {
+  "passed": true,
+  "evidence": "net Sharpe@30bps=1.45; ann. mean 2012-13=0.165, 2014-18=0.162"
+ },
+ "G5": {
+  "passed": true,
+  "evidence": "net ann. mean@30bps=0.163 (>=0.02), Sharpe=1.45 (>=0.4)"
+ },
+ "G6": {
+  "passed": true,
+  "evidence": "lambda=0.5: Sharpe@30bps=1.07, ann. mean=0.120; lambda=1: 0.69. NOTE: stress removes stock-level drift dispersion, NOT the universe level tilt"
+ },
+ "G7": {
+  "passed": false,
+  "evidence": "approximator net hedged Sharpe=1.56 vs 95th pct of max-of-18 random null=1.64 (single random strategy median 0.71)"
+ },
+ "G8": {
+  "passed": null,
+  "evidence": "holdout not yet evaluated (one-shot, after freeze)"
+ }
+}

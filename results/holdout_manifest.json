@@ -1,0 +1,11 @@
+{
+ "holdout_result_hashes": {
+  "results/holdout/holdout_results.json": "153e8867b3efcde4b923ffd37c517beac595eb5609fcba594b50c5bdbd54badc",
+  "results/holdout/holdout_run.log": "48d6af225c021874e55ce52168f339f85784218e4361fd1728247f68fb86fb1f",
+  "results/holdout/optimiser_EW_LO_net10.csv": "5e73f7e666bf94c6987ead7602c8f5540873d4d3302fcca6cbaba736555fe430",
+  "results/holdout/optimiser_MS_SHRUNK_LO_net10.csv": "a7b3be80170f77a64beb95346df20d07fe67b8657c0697d638a77289ba9c2d0e",
+  "results/holdout/selected_daily.csv": "e0b69aa431b832cc561a29df841489d86d5efeb1245e5a80d48b4c85b7ba927e",
+  "results/holdout/selected_period_returns.csv": "3b41f9d4af40d2190228d1f103d41e8dfb881bf3e4474c9b41f49610d37f4f2a"
+ },
+ "note": "holdout evaluated exactly once; see holdout_run.log"
+}

@@ -1,0 +1,176 @@
+# =====================================================================================
+# PRE-REGISTERED RESEARCH DESIGN  (machine-readable half; human-readable half is
+# report/RESEARCH_DESIGN_PREREGISTRATION.md).  Both files are SHA-256 hashed in
+# report/PREREG_SHA256.txt.  All research code reads its parameters from THIS file.
+# Any change after registration is a deviation and must be logged in report/DEVIATIONS.md.
+# =====================================================================================
+version: 1
+registered_utc: 2026-12-08T07:47:39Z
+
+seeds: {ml: 42, bootstrap: 20261207, placebo: 20261208}
+
+data:
+  calendar: factor_intersect_stock_nonstale
+  return_type: simple_price_return
+  rf_convention: sum_of_percent_per_calendar_day_accruals_over_return_interval   # see DATA_AUDIT.md section 4
+  primary_market: NIFTY_excess            # NIFTY simple return minus rf accrual
+  robustness_market: MF                   # percent excess return, OCR-derived, flagged rows excluded in variant
+
+periods:                                  # defined on EXECUTION dates e_m (see timing)
+  in_sample:    {holding_end_on_or_before: "2012-01-02"}          # IS: descriptive + training only
+  dev_oos:      {first_execution_on_or_after: "2012-01-02", holding_end_on_or_before: "2018-12-31"}
+  buffer:       {description: "single holding period straddling 2018-12-31; excluded from dev and holdout"}
+  holdout:      {first_execution_on_or_after: "2019-01-01", last_holding_end: "2022-12-30"}
+  subperiods:   {P1: ["2010-01-01", "2013-12-31"], P2: ["2014-01-01", "2018-12-31"], P3: ["2019-01-01", "2022-12-30"]}
+  annualisation: {periods_per_year_monthly: 12, trading_days: 252}
+
+timing:
+  rebalance: monthly_last_trading_day            # signal date t_m
+  execution_lag_trading_days: 1                  # trade at close of the next trading day e_m
+  holding: "returns on trading dates d with e_m < d <= e_{m+1}; weights drift (buy-and-hold) within period"
+  cost_booking: "cost of rebalance at e_m is deducted from the portfolio return on date e_m"
+
+universe:
+  eligibility_min_valid_returns: 252             # full trailing 252-day window required
+  tie_break: ticker_alphabetical
+  winsor_z_clip: 3.0                             # cross-sectional z-score clipped at +/-3
+
+signals:                                         # higher score = more attractive (sign pre-registered; never flipped)
+  S01_MOM_12_1: "P[t-21]/P[t-252] - 1"
+  S02_MOM_6_1:  "P[t-21]/P[t-126] - 1"
+  S03_MOM_3_1:  "P[t-21]/P[t-63] - 1"
+  S04_REV_1M:   "-(P[t]/P[t-21] - 1)"
+  S05_LOWVOL:   "-std(r[t-251..t])"
+  S06_DOWNVOL:  "-sqrt(mean(min(r,0)^2 over r[t-251..t]))"
+  S07_LOWBETA:  "-beta_hat, OLS slope of (r_i - rf) on (r_NIFTY - rf) over t-251..t, with intercept"
+  S08_LOWIVOL:  "-std(residuals of the same regression)"
+  S09_HIGH52:   "P[t]/max(P[t-251..t])"
+  S10_MAX21:    "-max(r[t-20..t])"
+
+composites:
+  C1_ZEW:     "equal-weight mean of the 10 signal z-scores"
+  C2_RANKAGG: "equal-weight mean of the 10 cross-sectional percentile ranks, (rank-0.5)/N"
+  C3_VOLADJ:  {weights: "proportional to 1/sigma_k, sigma_k = std of signal k's gross quintile L/S period returns over trailing 36 signal-months", min_months: 18}
+  C4_ICW:     {weights: "proportional to max(mean rank IC_k over trailing 36 signal-months, 0); equal weights if all zero", min_months: 18}
+  label_end_rule: "only periods whose holding end e_{m+1} <= current signal date t enter any trailing statistic"
+
+portfolio:
+  quantile_fraction: 0.2                         # k = floor(N_eligible / 5)
+  weighting: equal
+  forms:
+    LO:      "long top-k, excess over rf"
+    HEDGED:  "(R_L - rf) - beta_hat*(r_NIFTY - rf); beta_hat = ex-ante trailing-252d beta of the portfolio's own historical returns vs NIFTY excess, clipped to [0,1.5]; hedge reset monthly"
+    LS:      "long top-k minus short bottom-k, dollar neutral (diagnostic only; not investable)"
+  position_limits: {signal_weighted_max_weight: 0.12, optimizer_max_weight: 0.10, ew_topk_note: "1/9=11.1% when k=9, within 12%"}
+  hedge_ratio_clip: [0.0, 1.5]
+
+costs:
+  baseline_bps_per_side: 10
+  scenarios_bps: [0, 5, 10, 20, 30, 40, 50]
+  conservative_reference_bps: 30
+  applies_to: [stock_trades, hedge_notional_changes]
+  not_modelled: [market_impact_beyond_flat_rate, borrow_fees_for_LS, futures_basis_and_carry, taxes, exit_cost_at_end_of_sample, capacity]
+
+ml:
+  target: "cross-sectional percentile rank, centred to [-0.5,0.5], of forward holding-period price return (e_m -> e_{m+1})"
+  features: [S01_MOM_12_1, S02_MOM_6_1, S03_MOM_3_1, S04_REV_1M, S05_LOWVOL, S06_DOWNVOL, S07_LOWBETA, S08_LOWIVOL, S09_HIGH52, S10_MAX21,
+             SKEW_252, MDD_252, VOLRATIO_63_252, MKT_RET_63, MKT_VOL_63]
+  feature_scaling: "cross-sectional z-score per date; linear models additionally StandardScaler fit on training rows only"
+  training_window: {max_signal_months: 36, min_signal_months: 18, rule: "samples with label end <= current signal date (this purges the immediately preceding monthly sample, ~21-day embargo)"}
+  refit: monthly
+  hyperparameter_selection:
+    schedule: "first OOS signal date, then first signal date of each calendar year"
+    inner_cv: "rolling-origin: last 12 usable signal-months of the window act as successive validation months; each fold trained only on samples with label end <= that validation signal date"
+    criterion: mean_spearman_rank_IC_over_folds
+    tie_break: "earlier (more regularised / simpler) grid entry"
+  models:
+    ML1_RIDGE:  {alpha: [1, 10, 100, 1000]}
+    ML2_LASSO:  {alpha: [0.0001, 0.001, 0.01]}
+    ML3_RF:     {n_estimators: 300, max_depth: [3, 5], min_samples_leaf: [20, 50], max_features: 0.5}
+    ML4_GBM:    {class: HistGradientBoostingRegressor, learning_rate: [0.03, 0.1], max_depth: [2, 3], max_iter: [100, 200], min_samples_leaf: 50, l2_regularization: 1.0}
+  value_added_rule: "ML model adds value only if (a) mean OOS rank IC exceeds that of the best of C1..C4 with paired-bootstrap one-sided p<=0.05 after Holm over 4 models AND (b) its net HEDGED Sharpe at 10 bps exceeds that best composite's. Otherwise the pre-registered conclusion is 'ML did not add value'."
+
+optimisation_family:                              # estimation-error study; universe = all eligible names
+  estimation: {window_days: 756, min_days: 504, covariance: LedoitWolf, returns: daily_simple_excess}
+  strategies: [EW, MV, MV_TC, MS_RAW, MS_SHRUNK, RP]
+  max_weight: 0.10
+  MV_TC_one_way_turnover_cap: 0.25
+  MS_SHRUNK: "mu = 0.5*mu_i + 0.5*cross-sectional mean(mu)"
+  RP: "equal risk contribution, long-only, fully invested"
+  comparison: "paired stationary-bootstrap Sharpe difference vs EW; Holm over 5 comparisons"
+  selected_strategy_variants: [SIGNAL_WEIGHTED, VOL_TARGET]     # applied only to the final selected signal strategy
+  vol_target: {annual_target: 0.12, ewma_lambda: 0.94, max_leverage: 1.0, residual_in_cash_at_rf: true}
+
+candidates:                                       # the multiple-testing family, K = 18
+  rule_based: [S01_MOM_12_1, S02_MOM_6_1, S03_MOM_3_1, S04_REV_1M, S05_LOWVOL, S06_DOWNVOL, S07_LOWBETA, S08_LOWIVOL, S09_HIGH52, S10_MAX21]
+  composites: [C1_ZEW, C2_RANKAGG, C3_VOLADJ, C4_ICW]
+  ml: [ML1_RIDGE, ML2_LASSO, ML3_RF, ML4_GBM]
+  K: 18
+
+inference:
+  primary_outcome: "monthly net (10 bps) HEDGED holding-period return, dev_oos"
+  primary_test: {name: newey_west_t_on_mean, lag: 3, sided: two, sign_for_alpha_claim: positive}
+  fwer: {method: holm, alpha: 0.05, family: all_18_candidates}
+  secondary: [benjamini_hochberg_q10, rank_IC_NW_t, fama_macbeth_single_factor_NW_t]
+  reality_check: {benchmark: zero_return, statistic: max_sqrt_n_mean, bootstrap: stationary, mean_block_periods: 6, B: 10000}
+  deflated_sharpe: {K: 18, K_eff: "rho_bar + (1-rho_bar)*K with rho_bar = mean pairwise correlation of candidate period returns", report_also_K_eff_equals_K: true, threshold: 0.95}
+  sharpe_ci: {bootstrap: stationary, mean_block_periods: 6, B: 10000, level: 0.95}
+  placebo:
+    random_score_selection_null: {n_draws: 2000, strategies_per_draw: 18, statistic: max_net_hedged_sharpe, cost_note: "period-level turnover from target weights, intra-period drift ignored"}
+    time_shift: {n_draws: 1000, lag_months_range: [3, 24], circular: true}
+
+robustness:
+  grids:
+    momentum_formation_days: [63, 126, 189, 252]
+    momentum_skip_days: [0, 21]
+    vol_beta_windows: [63, 126, 252, 504]
+    rebalance: [monthly, bimonthly, quarterly]
+    portfolio_size: [tercile, quintile, decile]
+    execution_lag_days: [1, 2, 5]
+    cost_bps: [0, 5, 10, 20, 30, 40, 50]
+  parameter_robustness_metric: "share of configurations in {size x rebalance x lag}=27 (rule-based, composites) or {size x lag}=9 (ML, monthly only) with positive net hedged Sharpe at 10 bps"
+  window_grids_are_descriptive_only: true         # never used to choose a candidate's parameters
+  regimes: {bull_bear: "NIFTY close > 200d SMA at signal date", high_low_vol: "63d NIFTY realised vol > expanding median (>=252d history)", applied_to: "the following holding period"}
+
+survivorship:
+  statements: "universe = current NIFTY-50 constituents; all headline results are conditional on it"
+  diagnostics:
+    universe_tilt: "annualised equal-weight-universe return minus NIFTY return, dev sample"
+    drift_neutralisation_stress: {lambda: [0, 0.5, 1.0], formula: "r_tilde_i,d = r_i,d - lambda*(mu_i - mean(mu)), mu_i = full dev-sample mean daily return of stock i; applied to EVALUATION returns only, signals unchanged"}
+    concentration: ["share of cumulative P&L from top-5 contributing names", "share from the 5 late-listed names", "leave-top-5-contributors-out re-run"]
+  no_point_estimate_of_bias: true
+
+risk:
+  var_es: {levels: [0.95, 0.99], methods: [historical_252d, student_t_parametric, ewma_filtered_historical], ewma_lambda: 0.94}
+  backtests: [kupiec_pof, christoffersen_independence]
+  rolling: {beta_window: 252, vol_window: 63}
+  covariance_for_risk_contribution: {estimator: LedoitWolf, window: 252}
+  correlation_regime: [mean_pairwise_corr_63d, first_eigenvalue_share_252d]
+
+selection:
+  scorecard_weights: {net_hedged_sharpe_10bps: 0.25, stability: 0.20, max_drawdown: 0.15, deflated_sharpe_prob: 0.15, breakeven_cost_bps: 0.15, parameter_robustness: 0.10}
+  scoring: "percentile rank among the 18 candidates for each metric (higher better; drawdown: less negative better), weighted sum"
+  stability_definition: "mean of percentile ranks of (share of rolling 36-month windows with positive mean net hedged return, share of months with positive rank IC)"
+  tie_break: lower_turnover
+  capacity: "qualitative only (no volume data)"
+  gates_for_selected_strategy:
+    G1: "Holm-adjusted p <= 0.05, positive mean (dev_oos)"
+    G2: "White Reality Check p <= 0.10"
+    G3: "Deflated Sharpe probability >= 0.95 (K_eff) "
+    G4: "net HEDGED Sharpe > 0 at 30 bps in dev_oos AND positive mean in each dev sub-period (2012-2013, 2014-2018)"
+    G5: "net annualised HEDGED mean >= 2% AND net Sharpe >= 0.4 at 30 bps"
+    G6: "survivorship stress lambda=0.5: net Sharpe > 0 and net annualised mean >= 1% at 30 bps"
+    G7: "dev_oos Sharpe above the 95th percentile of the random-score max-of-18 selection null"
+    G8: "holdout (one-shot): positive net mean at 30 bps and one-sided NW p <= 0.10"
+  verdicts:
+    defensible_alpha: "G1-G8 all pass"
+    suggestive_not_defensible: "G4-G6 pass but any of G1-G3, G7, G8 fails"
+    no_evidence: "otherwise"
+
+holdout:
+  protocol: "scripts/run_holdout.py runs exactly once after results/dev_phase_complete.json exists; creates .holdout_unlocked; refuses re-run"
+  evaluated_set: [selected_strategy, NIFTY, EW_universe, best_dev_optimiser]
+  no_redesign_after: true
+  post_holdout: "full-period table for all candidates is reported as descriptive, non-confirmatory"
+
+primary_metrics: [net_hedged_sharpe, annualised_net_return, hac_t, max_drawdown, calmar, one_way_turnover_pa, breakeven_cost_bps, rank_IC, ICIR, deflated_sharpe_prob]

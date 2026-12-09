@@ -1,0 +1,27 @@
+{
+ "top5_names": [
+  "BAF",
+  "EIM",
+  "BJFIN",
+  "UPLL",
+  "BRIT"
+ ],
+ "top5_share": 0.4842182876968977,
+ "late_listed_share": 0.02357491652312658,
+ "n_names_held_ever": 44,
+ "leave_top5_out_sharpe10": 0.9140795772194769,
+ "leave_top5_out_ann10": 0.10106905494392515,
+ "exclude_late_listed_sharpe10": 1.5713216931717449,
+ "exploratory_E1_excess_vs_EW_universe_hedged": {
+  "mean_ann": 0.09619909414680558,
+  "sharpe": 0.9601098748578994,
+  "nw": {
+   "mean": 0.008016591178900462,
+   "t": 2.63100958959444,
+   "p_two": 0.010167116636519563,
+   "p_one_pos": 0.0050835583182597815,
+   "n": 83
+  },
+  "note": "EXPLORATORY, post-hoc, not part of the registered decision rules"
+ }
+}

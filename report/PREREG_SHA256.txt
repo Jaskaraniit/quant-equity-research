@@ -1,0 +1,3 @@
+# SHA-256 of the frozen pre-registration files
+05f2cf13f0a1f6eef0a461ccd4eb6caff841569291c1037517dc38763e12f00d  config/prereg.yaml
+7308e3957dc17f59a62fd106bfd87d372e794106e647aef1b4225e5841364243  report/RESEARCH_DESIGN_PREREGISTRATION.md

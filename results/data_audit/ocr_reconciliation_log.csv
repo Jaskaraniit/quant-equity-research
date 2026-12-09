@@ -1,0 +1,5 @@
+date,column,passA,passB,resolution
+2009-03-02,MF,-2.534024422,-2.934024422,pass B read -2.934; page-1 image shows -2.534024422 (pass A correct)
+2021-03-26,MF,1222266949.0,1.222266949,pass A dropped decimal point (1.2e9); page-66 image shows 1.222266949
+2014-06-25/29,DATE,25-06-2014,29-06-2014,"29-06-2014 is a Sunday; page-30 image sequence 24-06, 25-06, 26-06 -> pass A correct"
+2022-07-19,MF,0.4598119,0.459812,7th-decimal truncation only (image 0.459811871); pass A kept
