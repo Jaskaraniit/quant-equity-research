@@ -1,0 +1,41 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# --- Virtual environments ---
+.venv/
+venv/
+env/
+
+# --- Jupyter ---
+.ipynb_checkpoints/
+
+# --- IDE / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Secrets / local config ---
+.env
+*.key
+*.pem
+
+# --- Temporary files ---
+*.tmp
+*.bak
+*~
+
+# --- Generated state, rebuilt by the pipeline ---
+results/cache/
+results/_selftest/
+.holdout_unlocked
+
+# --- Third-party input data: NOT redistributed (see data/README.md) ---
+data/raw/*
+data/processed/*
+!data/raw/SHA256SUMS.txt

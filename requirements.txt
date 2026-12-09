@@ -1,0 +1,18 @@
+# Verified with Python 3.12.3. Exact pins reproduce the stored results byte-for-byte.
+numpy==2.5.4
+pandas==3.0.6
+scipy==1.18.1
+statsmodels==0.15.0
+scikit-learn==1.9.1
+cvxpy==1.9.4
+PyYAML==6.0.3
+matplotlib==3.11.2
+seaborn==0.13.2
+
+# Only for scripts/00_ingest_raw.py (PDF/OCR ingestion).
+# Also needs the system packages poppler-utils and tesseract-ocr.
+pytesseract==0.3.13
+pillow==13.0.0.post1
+
+# Tests
+pytest==9.2.0
